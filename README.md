@@ -1,12 +1,12 @@
 # Split — bill splitter
 
-A bill splitter for a table of people: enter the total and tip, add who was there, and each person's share updates live, including uneven weights and rounding.
+![Split at work: changing the total, a tip preset, adding people, and each share and the rounding settling](docs/preview.gif)
 
-![Preview](docs/preview.png)
+A bill splitter for a table of people: enter the total and tip, add who was there, and each person's share updates live, including uneven weights and rounding.
 
 **Live demo:** https://sabernasser-stack.github.io/split-bill/
 
-**This is a self-built demo**, not client work: nothing is charged or saved, and the breakdown is copied as text for a group chat.
+**This is a self-built demo.** Nothing is charged or saved, and the breakdown is copied as text for a group chat.
 
 ## What it demonstrates
 
