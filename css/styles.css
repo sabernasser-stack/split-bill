@@ -1,0 +1,46 @@
+/* Split — bill splitter demo. Author: Eng Saber. */
+:root{--bg:#f4f7f2;--card:#fff;--line:#dfe6da;--ink:#16241a;--muted:#5f7364;--green:#0f7a4a;--green-soft:#d7f0e0;--radius:18px;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Bricolage Grotesque",system-ui,sans-serif}
+h1,h2{margin:0 0 .4em;line-height:1.1;letter-spacing:-.03em}
+h1{font-size:clamp(2rem,5vw,3rem);font-weight:800}
+h2{font-size:1.05rem;font-weight:600}
+p{margin:0 0 1rem}
+.demo-bar{background:var(--ink);color:#dff3e4;font-size:.76rem;text-align:center;padding:.45rem 1rem}
+.demo-bar strong{background:#9bf3b8;color:#0b2a16;border-radius:99px;padding:.05rem .45rem;font-size:.66rem;letter-spacing:.08em;margin-inline-end:.4rem}
+.wrap{width:min(100% - 2rem,880px);margin-inline:auto;padding:clamp(1.4rem,4vw,2.6rem) 0 2.4rem;display:grid;gap:1.1rem}
+.head p{color:var(--muted);max-width:52ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1rem,2.6vw,1.5rem);box-shadow:0 12px 30px rgba(22,36,26,.05)}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+label{display:grid;gap:.3rem;font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+input{font:inherit;font-family:var(--mono);font-size:1rem;padding:.65rem .75rem;border-radius:12px;border:1px solid var(--line);background:#fbfdfa;color:var(--ink);width:100%}
+input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(15,122,74,.14)}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.chip{font:inherit;font-size:.82rem;padding:.35rem .8rem;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--muted);cursor:pointer}
+.chip.is-on{background:var(--green-soft);border-color:var(--green);color:var(--green);font-weight:600}
+.people-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:.8rem}
+.btn{font:inherit;font-size:.85rem;font-weight:600;padding:.5rem .95rem;border-radius:11px;border:1px solid transparent;cursor:pointer}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--green)}
+.btn-primary{background:var(--green);color:#fff;width:100%;padding:.8rem 1rem;margin-top:1rem}
+.people{list-style:none;padding:0;margin:0;display:grid;gap:.6rem}
+.person{display:grid;grid-template-columns:1fr 88px 96px 34px;gap:.5rem;align-items:center}
+.person input[type=text]{font-family:"Bricolage Grotesque",sans-serif}
+.person .share{font-family:var(--mono);font-size:.92rem;text-align:right;color:var(--green);font-weight:600}
+.person .del{font:inherit;background:none;border:0;color:#c0504d;cursor:pointer;font-size:1.2rem;line-height:1}
+.warn{color:#b4482c;font-size:.82rem;margin:.7rem 0 0}
+.summary{background:linear-gradient(160deg,#0f7a4a,#0a5636);color:#eafff1;border-radius:var(--radius);padding:clamp(1.2rem,3vw,1.8rem)}
+.summary .big{display:grid;gap:.1rem;border-bottom:1px solid rgba(255,255,255,.2);padding-bottom:1rem;margin-bottom:1rem}
+.summary .big span{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;color:#b6e7c9}
+.summary .big b{font-family:var(--mono);font-size:clamp(2rem,6vw,2.8rem);letter-spacing:-.03em}
+.rows{display:grid;gap:.35rem;font-size:.9rem}
+.rows div{display:flex;justify-content:space-between;gap:1rem;color:#cdecd9}
+.rows b{font-family:var(--mono);color:#fff}
+.split-row{margin-top:.4rem;padding-top:.4rem;border-top:1px dashed rgba(255,255,255,.25);font-size:.82rem}
+.summary .btn-primary{background:#9bf3b8;color:#0b2a16;margin-top:1.1rem}
+.tips ul{margin:0;padding-inline-start:1.1rem;color:var(--muted);font-size:.9rem;display:grid;gap:.35rem}
+kbd{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border-radius:5px;padding:0 .25rem;background:#fff}
+.foot{text-align:center;color:var(--muted);font-size:.8rem;padding:1.4rem 1rem 2rem}
+.toast{position:fixed;left:50%;bottom:1.4rem;transform:translate(-50%,16px);background:var(--ink);color:#eafff1;font-size:.85rem;padding:.6rem 1.1rem;border-radius:99px;opacity:0;transition:.2s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){.fields{grid-template-columns:1fr}.person{grid-template-columns:1fr 74px 34px;grid-template-areas:"name weight del" "share share share"}.person input[type=text]{grid-area:name}.person .weight{grid-area:weight}.person .share{grid-area:share;text-align:left}.person .del{grid-area:del}}
